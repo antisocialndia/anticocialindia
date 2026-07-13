@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AntiSocial — Master the Art of Attraction</title>
+  <link rel="icon" type="image/png" href="https://antisocialndia.github.io/antisocial/fav-Icon-Main.png">
+  <link rel="apple-touch-icon" href="https://antisocialndia.github.io/antisocial/fav-Icon-Main.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;500;600;700;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --black: #0a0908;
+      --black-soft: #14110f;
+      --red: #c8102e;
+      --red-deep: #8c0c20;
+      --white: #f7f4ef;
+      --grey: #9a948c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Archivo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    .display {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.02em;
+      line-height: 0.95;
+    }
+
+    .eyebrow {
+      font-family: 'Archivo', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 8vh 6vw 6vh;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 90% 60% at 50% 0%, rgba(200, 16, 46, 0.22), transparent 60%),
+        var(--black);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+    }
+
+    .hero-content .eyebrow {
+      display: block;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 7vw, 5.6rem);
+      color: var(--white);
+      text-transform: uppercase;
+    }
+
+    .hero h1 span {
+      color: var(--red);
+    }
+
+    .hero p.sub {
+      margin: 1.6rem auto 0;
+      max-width: 560px;
+      font-size: clamp(1rem, 1.6vw, 1.15rem);
+      color: var(--grey);
+      font-weight: 400;
+      line-height: 1.55;
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 880px;
+      margin: 3rem auto 0;
+      aspect-ratio: 16/9;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 0 0 1px rgba(200, 16, 46, 0.15), 0 30px 80px rgba(0, 0, 0, 0.6);
+      background: var(--black-soft);
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .mute-toggle {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(10, 9, 8, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--white);
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.6rem 1rem;
+      border-radius: 2px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .mute-toggle:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .mute-toggle:focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
+    }
+
+    .mute-toggle svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.4rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--grey);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .scroll-cue::after {
+      content: "";
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(var(--red), transparent);
+      animation: dropline 2s ease-in-out infinite;
+    }
+
+    @keyframes dropline {
+      0% {
+        transform: scaleY(0);
+        transform-origin: top;
+      }
+
+      50% {
+        transform: scaleY(1);
+        transform-origin: top;
+      }
+
+      51% {
+        transform: scaleY(1);
+        transform-origin: bottom;
+      }
+
+      100% {
+        transform: scaleY(0);
+        transform-origin: bottom;
+      }
+    }
+
+    /* ===== SECTION SHARED ===== */
+    section {
+      position: relative;
+      padding: 9rem 7vw;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 4rem;
+    }
+
+    .section-head .eyebrow {
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      text-transform: uppercase;
+    }
+
+    .rule {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--red), rgba(255, 255, 255, 0.08) 40%);
+    }
+
+    /* ===== PROBLEM / PROMISE ===== */
+    .problem {
+      background: var(--black-soft);
+    }
+
+    .problem .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .problem p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #d8d3ca;
+    }
+
+    .problem .before-after {
+      border-left: 2px solid var(--red);
+      padding-left: 1.6rem;
+    }
+
+    .before-after .label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .before-after.after .label {
+      color: var(--white);
+    }
+
+    .before-after.after {
+      border-left-color: var(--white);
+      margin-top: 2.4rem;
+    }
+
+    /* ===== BENEFITS ===== */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .benefit-card {
+      background: var(--black);
+      padding: 3rem 2.4rem;
+      transition: background 0.3s ease;
+    }
+
+    .benefit-card:hover {
+      background: var(--black-soft);
+    }
+
+    .benefit-card .num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      color: var(--red);
+      letter-spacing: 0.1em;
+    }
+
+    .benefit-card h3 {
+      font-size: 2.1rem;
+      text-transform: uppercase;
+      margin: 0.8rem 0 0.9rem;
+      color: var(--white);
+    }
+
+    .benefit-card p {
+      color: var(--grey);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    /* ===== PROOF ===== */
+    .proof {
+      background: var(--black-soft);
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .testimonial {
+      border-top: 2px solid var(--red);
+      padding-top: 1.6rem;
+    }
+
+    .testimonial p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #d8d3ca;
+      font-style: italic;
+      margin-bottom: 1.2rem;
+    }
+
+    .testimonial .who {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--grey);
+    }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      text-align: center;
+      padding: 10rem 7vw;
+      background:
+        radial-gradient(ellipse 70% 80% at 50% 100%, rgba(200, 16, 46, 0.22), transparent 65%),
+        var(--black);
+    }
+
+    .cta-section h2 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      text-transform: uppercase;
+      max-width: 900px;
+      margin: 0 auto 1.4rem;
+    }
+
+    .cta-section p {
+      color: var(--grey);
+      max-width: 520px;
+      margin: 0 auto 2.6rem;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    @keyframes ctaPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(200, 16, 46, 0.55), 0 8px 32px rgba(200, 16, 46, 0.35);
+      }
+
+      60% {
+        box-shadow: 0 0 0 14px rgba(200, 16, 46, 0), 0 8px 32px rgba(200, 16, 46, 0.15);
+      }
+    }
+
+    @keyframes arrowBounce {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      50% {
+        transform: translateX(5px);
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 1.3rem 3.6rem;
+      border: 2px solid var(--red);
+      border-radius: 2px;
+      cursor: pointer;
+      animation: ctaPulse 2.4s ease-in-out infinite;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn::after {
+      content: "→";
+      font-size: 1.3rem;
+      animation: arrowBounce 1.4s ease-in-out infinite;
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: var(--red);
+      transform: scale(1.03);
+      animation: none;
+      box-shadow: 0 0 0 2px var(--red);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: 4px;
+    }
+
+    .cta-note {
+      margin-top: 1.2rem;
+      font-size: 0.8rem;
+      color: var(--grey);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .cta-urgency {
+      display: inline-block;
+      margin-bottom: 1.6rem;
+      background: rgba(200, 16, 46, 0.12);
+      border: 1px solid rgba(200, 16, 46, 0.4);
+      color: var(--red);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      padding: 0.45rem 1.1rem;
+      border-radius: 2px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 3rem 7vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer .brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.05em;
+    }
+
+    footer .brand span {
+      color: var(--red);
+    }
+
+    footer .meta {
+      font-size: 0.78rem;
+      color: var(--grey);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width:780px) {
+      .problem .grid {
+        grid-template-columns: 1fr;
+        gap: 2.4rem;
+      }
+
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .proof-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      section {
+        padding: 6rem 6vw;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ===== SCROLL PROGRESS BAR ===== */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.06);
+      z-index: 100;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--red);
+      transition: width 0.1s linear;
+    }
+
+    /* ===== STICKY CTA ===== */
+    .hero-btn {
+      margin-top: 2.4rem;
+      font-size: 1.7rem;
+      padding: 1.3rem 3.8rem;
+    }
+
+    .sticky-cta {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 1.1rem 2.2rem;
+      border-radius: 2px;
+      border: 2px solid var(--red);
+      box-shadow: 0 8px 40px rgba(200, 16, 46, 0.45), 0 2px 12px rgba(0, 0, 0, 0.5);
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      animation: ctaPulse 2.4s ease-in-out infinite;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+
+    .sticky-cta::after {
+      content: "→";
+      font-size: 1.1rem;
+      animation: arrowBounce 1.4s ease-in-out infinite;
+    }
+
+    .sticky-cta.hidden {
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      animation: none;
+    }
+
+    .sticky-cta:hover {
+      background: transparent;
+      color: var(--red);
+      transform: scale(1.04);
+      animation: none;
+      box-shadow: 0 0 0 2px var(--red);
+    }
+
+    .sticky-cta:focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: 4px;
+    }
+
+    @media (max-width:600px) {
+      .mute-toggle {
+        padding: 0.6rem;
+        gap: 0;
+      }
+
+      .mute-toggle #muteLabel {
+        display: none;
+      }
+
+      .sticky-cta {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        justify-content: center;
+        width: calc(100% - 2rem);
+        font-size: 1.1rem;
+      }
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.2, 0.6, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.6, 0.2, 1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-stagger>* {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.2, 0.6, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.6, 0.2, 1);
+    }
+
+    .reveal-stagger.in-view>* {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-stagger.in-view>*:nth-child(1) {
+      transition-delay: 0s;
+    }
+
+    .reveal-stagger.in-view>*:nth-child(2) {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-stagger.in-view>*:nth-child(3) {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-stagger.in-view>*:nth-child(4) {
+      transition-delay: 0.3s;
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      .reveal,
+      .reveal-stagger>* {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ?
+          n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s)
+    }(window, document, 'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1354241336840920');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1354241336840920&ev=PageView&noscript=1" /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+
+<body>
+
+  <div class="progress-bar">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">AntiSocial — Confidence &amp; Attraction Coaching</span>
+      <h1>Stop Watching<br>Life From<br>The <span>Sidelines</span></h1>
+      <p class="sub">A proven system to rebuild your confidence, master conversation, and become the man who gets
+        noticed — not the one who overthinks it.</p>
+
+      <div class="video-wrap">
+        <iframe id="hero-yt"
+          src="https://www.youtube.com/embed/Dus9VnvvN4g?autoplay=1&mute=1&loop=1&playlist=Dus9VnvvN4g&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&enablejsapi=1"
+          title="Watch the intro" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        <button class="mute-toggle" id="muteBtn" type="button" aria-pressed="true" aria-label="Unmute video">
+          <svg id="iconMuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg id="iconUnmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span id="muteLabel">Tap to unmute</span>
+        </button>
+      </div>
+      <div class="cta-urgency">⚡ Limited spots available this week</div>
+      <a class="btn hero-btn" href="/booking" onclick="fbq('track','Lead')" rel="noopener">Book Your Free Call</a>
+      <div class="cta-note" style="margin-top:1rem;">Free call · No pressure · No pitch</div>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEM / PROMISE ============ -->
+  <section class="problem">
+    <div class="section-inner">
+      <div class="section-head reveal">
+        <span class="eyebrow">The Shift</span>
+        <h2>You already know what's holding you back.</h2>
+      </div>
+      <div class="grid reveal-stagger">
+        <div>
+          <p>Overthinking every conversation. Watching opportunities pass because you couldn't find the words in time.
+            Feeling like everyone else got a manual you never received. That ends here.</p>
+        </div>
+        <div>
+          <div class="before-after">
+            <div class="label">Before</div>
+            <p>Second-guessing yourself, avoiding eye contact, replaying conversations at 2am wondering what you
+              should've said.</p>
+          </div>
+          <div class="before-after after">
+            <div class="label">After</div>
+            <p>Walking into any room and owning your presence — calm, direct, and impossible to ignore.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BENEFITS ============ -->
+  <section class="benefits">
+    <div class="section-inner">
+      <div class="section-head reveal">
+        <span class="eyebrow">Inside The Program</span>
+        <h2>What you'll walk away with.</h2>
+      </div>
+      <div class="benefits-grid reveal-stagger">
+        <div class="benefit-card">
+          <div class="num">01</div>
+          <h3>Unshakable Confidence</h3>
+          <p>Rebuild your self-image from the inside out so confidence stops being a performance and becomes who you
+            actually are.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="num">02</div>
+          <h3>Real Conversation Skills</h3>
+          <p>Learn how to start, carry, and escalate conversations naturally — no scripts, no memorized lines, just
+            instinct.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="num">03</div>
+          <h3>Commanding Presence</h3>
+          <p>Master body language, tone, and energy so you read as confident before you say a single word.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="num">04</div>
+          <h3>Field-Tested Execution</h3>
+          <p>Apply everything in real situations with direct guidance, so the change actually sticks outside the
+            program.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROOF ============ -->
+  <section class="proof">
+    <div class="section-inner">
+      <div class="section-head reveal">
+        <span class="eyebrow">Results</span>
+        <h2>Men who made the shift.</h2>
+      </div>
+      <div class="proof-grid reveal-stagger">
+        <div class="testimonial">
+          <p>"I went from avoiding every social situation to actually looking forward to them. This rewired how I see
+            myself."</p>
+          <div class="who">— Client, 3 months in</div>
+        </div>
+        <div class="testimonial">
+          <p>"The biggest change wasn't tactics — it was finally feeling comfortable in my own skin."</p>
+          <div class="who">— Client, 6 months in</div>
+        </div>
+        <div class="testimonial">
+          <p>"I used to plan out conversations in my head before they happened. Now I just show up."</p>
+          <div class="who">— Client, 2 months in</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta-section reveal">
+    <h2>Your Next Chapter Starts With One Call.</h2>
+    <p>Book a free strategy call and we'll map out exactly what's holding you back — and how to fix it.</p>
+    <div class="cta-urgency">⚡ Limited spots available this week</div>
+    <a class="btn" href="/booking" onclick="fbq('track','Lead')" rel="noopener">Book Your Free Call</a>
+    <div class="cta-note">Free call · No pressure · No pitch</div>
+  </section>
+
+  <!-- ============ STICKY CTA ============ -->
+  <a class="sticky-cta" id="stickyCta" href="/booking" onclick="fbq('track','Lead')" rel="noopener">Book Your Free
+    Call</a>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="brand">ANTI<span>SOCIAL</span></div>
+    <div class="meta">&copy; 2026 AntiSocial Coaching. All rights reserved.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var iframe = document.getElementById('hero-yt');
+      var btn = document.getElementById('muteBtn');
+      var iconMuted = document.getElementById('iconMuted');
+      var iconUnmuted = document.getElementById('iconUnmuted');
+      var label = document.getElementById('muteLabel');
+      var isMuted = true;
+
+      function post(func, args) {
+        iframe.contentWindow.postMessage(JSON.stringify({
+          event: 'command',
+          func: func,
+          args: args || []
+        }), '*');
+      }
+
+      btn.addEventListener('click', function () {
+        isMuted = !isMuted;
+        post(isMuted ? 'mute' : 'unMute');
+        btn.setAttribute('aria-pressed', String(isMuted));
+        btn.setAttribute('aria-label', isMuted ? 'Unmute video' : 'Mute video');
+        iconMuted.style.display = isMuted ? 'block' : 'none';
+        iconUnmuted.style.display = isMuted ? 'none' : 'block';
+        label.textContent = isMuted ? 'Tap to unmute' : 'Tap to mute';
+      });
+
+      // Ensure the player API is ready to receive commands
+      iframe.addEventListener('load', function () {
+        post('addEventListener', ['onReady']);
+      });
+    })();
+
+    // Scroll progress bar
+    (function () {
+      var fill = document.getElementById('progressFill');
+      function update() {
+        var doc = document.documentElement;
+        var scrollTop = doc.scrollTop || document.body.scrollTop;
+        var height = doc.scrollHeight - doc.clientHeight;
+        var pct = height > 0 ? (scrollTop / height) * 100 : 0;
+        fill.style.width = pct + '%';
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+
+    // Sticky CTA — always visible, hides only when final CTA section is in view
+    (function () {
+      var sticky = document.getElementById('stickyCta');
+      var finalCta = document.querySelector('.cta-section');
+      var finalObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            sticky.classList.add('hidden');
+          } else {
+            sticky.classList.remove('hidden');
+          }
+        });
+      }, { threshold: 0.4 });
+      finalObserver.observe(finalCta);
+    })();
+
+    // Scroll reveal animations
+    (function () {
+      var revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+      var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+      revealEls.forEach(function (el) { revealObserver.observe(el); });
+    })();
+  </script>
+
+</body>
+
+</html>

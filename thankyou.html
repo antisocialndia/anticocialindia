@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You're Booked — AntiSocial</title>
+  <link rel="icon" type="image/png" href="https://antisocialndia.github.io/antisocial/fav-Icon-Main.png">
+  <link rel="apple-touch-icon" href="https://antisocialndia.github.io/antisocial/fav-Icon-Main.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;500;600;700;900&display=swap"
+    rel="stylesheet">
+  <!-- Meta Pixel -->
+  <script>
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1354241336840920'); fbq('track', 'PageView'); fbq('track', 'Schedule');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1354241336840920&ev=Schedule&noscript=1" /></noscript>
+  <style>
+    /* ════════════════════════════════════════
+   TOKENS
+════════════════════════════════════════ */
+    :root {
+      --black: #0a0908;
+      --black-soft: #12100e;
+      --black-card: #1c1816;
+      --red: #c8102e;
+      --red-glow: rgba(200, 16, 46, 0.4);
+      --white: #f7f4ef;
+      --grey: #9a948c;
+      --grey-light: #d8d3ca;
+      --green: #22c55e;
+      /* Carousel geometry */
+      --card-w: 290px;
+      --card-h: calc(var(--card-w) * 16 / 9);
+      --stage-h: calc(var(--card-h) + 16px);
+      --gap: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Archivo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.02em;
+      line-height: 0.95;
+    }
+
+    .eyebrow {
+      font-family: 'Archivo', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ════════════════════════════════════════
+   PROGRESS BAR
+════════════════════════════════════════ */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.06);
+      z-index: 100;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--red);
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* ════════════════════════════════════════
+   NAV
+════════════════════════════════════════ */
+    nav {
+      display: flex;
+      justify-content: center;
+      padding: 2rem 7vw;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    nav .brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    nav .brand span {
+      color: var(--red);
+    }
+
+    /* ════════════════════════════════════════
+   CONFIRM HERO
+════════════════════════════════════════ */
+    .confirm-hero {
+      text-align: center;
+      padding: 6rem 7vw 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .confirm-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200, 16, 46, 0.14), transparent 65%);
+      pointer-events: none;
+    }
+
+    .checkmark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.1);
+      border: 2px solid rgba(34, 197, 94, 0.4);
+      margin-bottom: 2rem;
+      animation: popIn .6s cubic-bezier(.18, 1.2, .4, 1) both;
+    }
+
+    .checkmark svg {
+      width: 32px;
+      height: 32px;
+      stroke: var(--green);
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    @keyframes popIn {
+      0% {
+        transform: scale(0);
+        opacity: 0
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    .confirm-hero h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .confirm-hero h1 span {
+      color: var(--red);
+    }
+
+    .confirm-hero .sub {
+      max-width: 540px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      color: var(--grey-light);
+      line-height: 1.65;
+    }
+
+    .alert-box {
+      max-width: 700px;
+      margin: 3rem auto 0;
+      background: rgba(200, 16, 46, 0.07);
+      border: 1px solid rgba(200, 16, 46, 0.28);
+      border-left: 3px solid var(--red);
+      padding: 1.6rem 2rem;
+      text-align: left;
+      border-radius: 2px;
+    }
+
+    .alert-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: .5rem;
+    }
+
+    .alert-box p {
+      font-size: .95rem;
+      color: var(--grey-light);
+      line-height: 1.6;
+    }
+
+    .alert-box strong {
+      color: var(--white);
+    }
+
+    /* ════════════════════════════════════════
+   SCROLL NUDGE
+════════════════════════════════════════ */
+    .scroll-nudge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 3rem 2rem 1.5rem;
+    }
+
+    .nudge-bar {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      background: rgba(200, 16, 46, 0.07);
+      border: 1px solid rgba(200, 16, 46, 0.22);
+      padding: 1rem 2rem;
+      border-radius: 2px;
+      max-width: 580px;
+      width: 100%;
+    }
+
+    .nudge-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .nudge-text strong {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: .04em;
+      margin-bottom: .2rem;
+    }
+
+    .nudge-text span {
+      font-size: .85rem;
+      color: var(--grey);
+      line-height: 1.4;
+    }
+
+    .nudge-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .3rem;
+      color: var(--red);
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+    }
+
+    .nudge-arrow svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--red);
+      fill: none;
+      animation: nudgeBounce 1.6s ease-in-out infinite;
+    }
+
+    @keyframes nudgeBounce {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(7px)
+      }
+    }
+
+    /* DIVIDER */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07) 30%, rgba(200, 16, 46, .28) 50%, rgba(255, 255, 255, 0.07) 70%, transparent);
+    }
+
+    /* ════════════════════════════════════════
+   SECTIONS
+════════════════════════════════════════ */
+    .section {
+      padding: 6rem 7vw;
+    }
+
+    .section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-center {
+      text-align: center;
+    }
+
+    .section-head {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      text-transform: uppercase;
+      margin-top: .8rem;
+    }
+
+    /* ════════════════════════════════════════
+   CHECKLIST
+════════════════════════════════════════ */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      padding: 1.4rem 1.6rem;
+      background: var(--black-card);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 2px;
+      transition: border-color .3s ease;
+    }
+
+    .check-item:hover {
+      border-color: rgba(200, 16, 46, .3);
+    }
+
+    .check-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, .35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      font-size: .85rem;
+    }
+
+    .check-item h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: .03em;
+      margin-bottom: .3rem;
+    }
+
+    .check-item p {
+      font-size: .9rem;
+      color: var(--grey);
+      line-height: 1.55;
+    }
+
+    /* ════════════════════════════════════════
+   REELS SECTION
+════════════════════════════════════════ */
+    .reels-section {
+      position: relative;
+      padding: 7rem 0 6rem;
+      overflow: hidden;
+      background: var(--black-soft);
+    }
+
+    /* Section ambient glow */
+    .reels-section::before {
+      content: "";
+      position: absolute;
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1000px;
+      height: 700px;
+      background: radial-gradient(ellipse at center, rgba(200, 16, 46, 0.1) 0%, transparent 68%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .reels-intro {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 0 auto 4.5rem;
+      text-align: center;
+      padding: 0 2rem;
+    }
+
+    .reels-intro p {
+      color: var(--grey-light);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-top: .8rem;
+    }
+
+    /* ── STAGE ── */
+    .cf-stage {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: var(--stage-h);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* 3D context */
+      perspective: 1400px;
+      perspective-origin: 50% 48%;
+      overflow: visible;
+    }
+
+    /* Edge vignettes */
+    .cf-stage::before,
+    .cf-stage::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 18%;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .cf-stage::before {
+      left: 0;
+      background: linear-gradient(to right, var(--black-soft) 0%, transparent 100%);
+    }
+
+    .cf-stage::after {
+      right: 0;
+      background: linear-gradient(to left, var(--black-soft) 0%, transparent 100%);
+    }
+
+    /* Spotlight pool on the stage floor — follows active card */
+    #cfSpotlight {
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 320px;
+      height: 80px;
+      background: radial-gradient(ellipse at center, rgba(200, 16, 46, 0.5) 0%, transparent 70%);
+      filter: blur(18px);
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity .5s ease;
+    }
+
+    /* Track */
+    .cf-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    /* Individual reel card */
+    .cf-card {
+      position: absolute;
+      top: 0;
+      width: var(--card-w);
+      height: var(--card-h);
+      left: 50%;
+      margin-left: calc(var(--card-w) / -2);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      will-change: transform, opacity;
+      transition:
+        transform .65s cubic-bezier(.25, .8, .25, 1),
+        opacity .65s cubic-bezier(.25, .8, .25, 1),
+        box-shadow .65s cubic-bezier(.25, .8, .25, 1);
+      background: var(--black-card);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Dark scrim overlay on non-active cards */
+    .cf-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 4, 3, 0.65);
+      transition: opacity .55s ease;
+      pointer-events: none;
+      z-index: 3;
+      border-radius: 14px;
+    }
+
+    .cf-card.is-active::after {
+      opacity: 0;
+    }
+
+    /* Active card glow + border */
+    .cf-card.is-active {
+      box-shadow:
+        0 0 0 1.5px var(--red),
+        0 0 35px rgba(200, 16, 46, 0.45),
+        0 0 70px rgba(200, 16, 46, 0.18),
+        0 40px 80px rgba(0, 0, 0, 0.75);
+      animation: cardBreath 3s ease-in-out infinite;
+    }
+
+    @keyframes cardBreath {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 1.5px var(--red), 0 0 35px rgba(200, 16, 46, .45), 0 0 70px rgba(200, 16, 46, .18), 0 40px 80px rgba(0, 0, 0, .75);
+      }
+
+      50% {
+        box-shadow: 0 0 0 1.5px var(--red), 0 0 50px rgba(200, 16, 46, .6), 0 0 90px rgba(200, 16, 46, .25), 0 40px 80px rgba(0, 0, 0, .75);
+      }
+    }
+
+    /* "NOW PLAYING" badge on active card */
+    .cf-card .now-playing {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Archivo', sans-serif;
+      font-size: .62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      padding: .3rem .7rem;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity .4s ease, transform .4s ease;
+      pointer-events: none;
+    }
+
+    .cf-card.is-active .now-playing {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .np-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+      flex-shrink: 0;
+      animation: npBlink 1.2s ease-in-out infinite;
+    }
+
+    @keyframes npBlink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .3
+      }
+    }
+
+    /* iframe fills the card */
+    .cf-card iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .cf-card.is-active iframe {
+      pointer-events: auto;
+    }
+
+    /* ── Shimmer skeleton ── */
+    .cf-card .cf-skeleton {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: var(--black-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .9rem;
+      transition: opacity .5s ease;
+    }
+
+    .cf-card.cf-loaded .cf-skeleton {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .shimmer-block {
+      border-radius: 6px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, .04) 25%, rgba(255, 255, 255, .09) 50%, rgba(255, 255, 255, .04) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.6s infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 200% 0
+      }
+
+      100% {
+        background-position: -200% 0
+      }
+    }
+
+    .shimmer-play {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+    }
+
+    .shimmer-line1 {
+      width: 80px;
+      height: 8px;
+    }
+
+    .shimmer-line2 {
+      width: 56px;
+      height: 6px;
+      opacity: .6;
+    }
+
+    /* ── Controls ── */
+    .cf-controls {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.6rem;
+      margin-top: 2.6rem;
+      padding: 0 2rem;
+    }
+
+    .cf-arrow {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(10, 9, 8, .85);
+      border: 1px solid rgba(255, 255, 255, .15);
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      transition: border-color .2s, background .2s, transform .15s;
+    }
+
+    .cf-arrow:hover {
+      border-color: var(--red);
+      background: rgba(200, 16, 46, .15);
+      transform: scale(1.08);
+    }
+
+    .cf-arrow svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .cf-counter {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: .06em;
+      min-width: 52px;
+      text-align: center;
+    }
+
+    .cf-counter em {
+      color: var(--red);
+      font-style: normal;
+    }
+
+    /* ── Dots ── */
+    .cf-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin-top: 1.6rem;
+    }
+
+    .cf-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .18);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: background .25s, width .3s, border-radius .3s;
+    }
+
+    .cf-dot.is-active {
+      background: var(--red);
+      width: 22px;
+      border-radius: 3px;
+    }
+
+    /* ── Autoplay progress bar ── */
+    .cf-progress-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 1.4rem;
+    }
+
+    .cf-progress-bar {
+      width: min(320px, 78vw);
+      height: 2px;
+      background: rgba(255, 255, 255, .07);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .cf-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--red);
+      transition: width linear;
+    }
+
+    /* Follow CTA */
+    .reels-follow {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-top: 2.6rem;
+      padding: 0 2rem;
+    }
+
+    .reels-follow a {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      border: 1px solid rgba(255, 255, 255, .16);
+      padding: .8rem 2rem;
+      font-size: .82rem;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      color: var(--grey-light);
+      border-radius: 2px;
+      transition: border-color .25s, color .25s;
+    }
+
+    .reels-follow a:hover {
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .ig-icon {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* ════════════════════════════════════════
+   TESTIMONIALS
+════════════════════════════════════════ */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .testi-card {
+      background: var(--black-card);
+      border: 1px solid rgba(255, 255, 255, .07);
+      border-top: 2px solid var(--red);
+      padding: 2rem;
+      border-radius: 2px;
+      transition: border-color .3s;
+    }
+
+    .testi-card:hover {
+      border-color: rgba(200, 16, 46, .45);
+    }
+
+    .testi-stars {
+      color: var(--red);
+      font-size: .9rem;
+      letter-spacing: .08em;
+      margin-bottom: .8rem;
+    }
+
+    .testi-card blockquote {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--grey-light);
+      font-style: italic;
+      margin-bottom: 1.4rem;
+    }
+
+    .testi-who {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+
+    .testi-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), #2a1a1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .testi-name {
+      font-size: .85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .testi-tag {
+      font-size: .75rem;
+      color: var(--grey);
+    }
+
+    /* ════════════════════════════════════════
+   SCROLL REVEAL
+════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .8s cubic-bezier(.2, .6, .2, 1), transform .8s cubic-bezier(.2, .6, .2, 1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger>* {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .7s cubic-bezier(.2, .6, .2, 1), transform .7s cubic-bezier(.2, .6, .2, 1);
+    }
+
+    .stagger.in-view>* {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger.in-view>*:nth-child(1) {
+      transition-delay: 0s
+    }
+
+    .stagger.in-view>*:nth-child(2) {
+      transition-delay: .1s
+    }
+
+    .stagger.in-view>*:nth-child(3) {
+      transition-delay: .2s
+    }
+
+    .stagger.in-view>*:nth-child(4) {
+      transition-delay: .3s
+    }
+
+    /* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+    footer {
+      padding: 3rem 7vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer .brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: .05em;
+    }
+
+    footer .brand span {
+      color: var(--red);
+    }
+
+    footer .meta {
+      font-size: .78rem;
+      color: var(--grey);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    footer .links {
+      display: flex;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    footer .links a {
+      font-size: .78rem;
+      color: var(--grey);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      transition: color .2s;
+    }
+
+    footer .links a:hover {
+      color: var(--white);
+    }
+
+    /* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+    @media(max-width:840px) {
+      :root {
+        --card-w: 230px;
+      }
+    }
+
+    @media(max-width:600px) {
+      :root {
+        --card-w: 200px;
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 5rem 6vw;
+      }
+    }
+
+    @media(max-width:420px) {
+      :root {
+        --card-w: 170px;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .reveal,
+      .stagger>* {
+        opacity: 1;
+        transform: none;
+      }
+
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="progress-bar">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="brand">ANTI<span>SOCIAL</span></div>
+  </nav>
+
+  <!-- CONFIRM HERO -->
+  <section class="confirm-hero">
+    <div class="checkmark">
+      <svg viewBox="0 0 24 24">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <h1>You're <span>Booked.</span></h1>
+    <p class="sub">Your free consultation call is confirmed. Check your email for the calendar invite — we'll see you
+      then.</p>
+    <div class="alert-box reveal">
+      <div class="alert-title">⚠ Important — Please Read</div>
+      <p>You may receive a calendar invite from an <strong>"unknown sender."</strong> If prompted, click <strong>"I know
+          the sender"</strong> instead of "Add to calendar" to confirm your spot.</p>
+    </div>
+  </section>
+
+  <!-- SCROLL NUDGE -->
+  <div class="scroll-nudge reveal">
+    <div class="nudge-bar">
+      <div class="nudge-icon">👇</div>
+      <div class="nudge-text">
+        <strong>While you wait — do this now.</strong>
+        <span>Read what to prepare so you get maximum value from your call. Takes 2 minutes.</span>
+      </div>
+    </div>
+    <div class="nudge-arrow">
+      <span>Scroll down</span>
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <polyline points="19 12 12 19 5 12"></polyline>
+      </svg>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PREPARE -->
+  <section class="section" id="prepare">
+    <div class="section-inner">
+      <div class="section-head section-center reveal">
+        <span class="eyebrow">Before The Call</span>
+        <h2>Come prepared. Get results.</h2>
+      </div>
+      <div class="checklist stagger">
+        <div class="check-item">
+          <div class="check-icon">✅</div>
+          <div>
+            <h4>Use a laptop or desktop</h4>
+            <p>Mobile won't cut it for a deep-dive session. Get on a proper screen so we can work through everything
+              together.</p>
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-icon">✅</div>
+          <div>
+            <h4>Be honest about where you're at</h4>
+            <p>The more real you are about your current situation — social life, dating, confidence — the more tailored
+              the call will be.</p>
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-icon">✅</div>
+          <div>
+            <h4>Have your biggest block ready</h4>
+            <p>What's the one thing holding you back most right now? Have it in mind. We'll attack it directly on the
+              call.</p>
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-icon">✅</div>
+          <div>
+            <h4>Give it a distraction-free 30 minutes</h4>
+            <p>Find a quiet spot. This is an investment in yourself — treat it like one.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ════════════ REELS COVERFLOW ════════════ -->
+  <section class="reels-section">
+
+    <div class="reels-intro reveal">
+      <span class="eyebrow">See The Work</span>
+      <h2>What we teach.<br>What changes.</h2>
+      <p>Real content. Real situations. See exactly how AntiSocial approaches confidence and attraction — straight from
+        the feed.</p>
+    </div>
+
+    <div class="cf-stage" id="cfStage">
+      <div id="cfSpotlight"></div>
+      <div class="cf-track" id="cfTrack"></div>
+    </div>
+
+    <!-- Controls -->
+    <div class="cf-controls">
+      <button class="cf-arrow" id="cfPrev" aria-label="Previous reel">
+        <svg viewBox="0 0 24 24">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="cf-counter"><em id="cfCurr">1</em> / <span id="cfTot">7</span></div>
+      <button class="cf-arrow" id="cfNext" aria-label="Next reel">
+        <svg viewBox="0 0 24 24">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div class="cf-dots" id="cfDots"></div>
+    <div class="cf-progress-wrap">
+      <div class="cf-progress-bar">
+        <div class="cf-progress-fill" id="cfFill"></div>
+      </div>
+    </div>
+
+    <div class="reels-follow reveal">
+      <a href="https://www.instagram.com/anti.socialindia/" target="_blank" rel="noopener">
+        <svg class="ig-icon" viewBox="0 0 24 24">
+          <path
+            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+        </svg>
+        Follow @anti.socialindia
+      </a>
+    </div>
+
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-head section-center reveal">
+        <span class="eyebrow">Results</span>
+        <h2>Men who made the shift.</h2>
+      </div>
+      <div class="testimonials-grid stagger">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>"I went from dreading social situations to genuinely looking forward to them. The shift wasn't
+            just in what I said — it was how I carried myself."</blockquote>
+          <div class="testi-who">
+            <div class="testi-avatar">R</div>
+            <div>
+              <div class="testi-name">Rahul S.</div>
+              <div class="testi-tag">3 months in</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>"The biggest change wasn't tactics or openers. It was finally feeling comfortable in my own skin.
+            I stopped performing and started just being."</blockquote>
+          <div class="testi-who">
+            <div class="testi-avatar">A</div>
+            <div>
+              <div class="testi-name">Arjun M.</div>
+              <div class="testi-tag">6 months in</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>"I used to rehearse conversations in my head before they started. Two months in and I just show
+            up. That's it. It works."</blockquote>
+          <div class="testi-who">
+            <div class="testi-avatar">K</div>
+            <div>
+              <div class="testi-name">Karan V.</div>
+              <div class="testi-tag">2 months in</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>"Best investment I made in myself. The consultation call alone gave me more clarity than months of
+            reading self-help books."</blockquote>
+          <div class="testi-who">
+            <div class="testi-avatar">V</div>
+            <div>
+              <div class="testi-name">Vikram P.</div>
+              <div class="testi-tag">1 month in</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="brand">ANTI<span>SOCIAL</span></div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="https://www.instagram.com/anti.socialindia/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://calendly.com/anti-socialndia/free-consultation-call" target="_blank" rel="noopener">Book a
+        Call</a>
+    </div>
+    <div class="meta">&copy; 2026 AntiSocial Coaching.</div>
+  </footer>
+
+  <script>
+    (function () {
+
+      /* ── Page progress bar ── */
+      var pfill = document.getElementById('progressFill');
+      function updProg() {
+        var d = document.documentElement, s = d.scrollTop || document.body.scrollTop, h = d.scrollHeight - d.clientHeight;
+        pfill.style.width = (h > 0 ? (s / h) * 100 : 0) + '%';
+      }
+      window.addEventListener('scroll', updProg, { passive: true });
+      updProg();
+
+      /* ── Scroll reveal ── */
+      var revEls = document.querySelectorAll('.reveal,.stagger');
+      var rObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in-view'); rObs.unobserve(e.target); } });
+      }, { threshold: .12, rootMargin: '0px 0px -50px 0px' });
+      revEls.forEach(function (el) { rObs.observe(el); });
+
+      /* ══════════════════════════════════════
+         COVERFLOW CAROUSEL
+      ══════════════════════════════════════ */
+      var REELS = [
+        'DIgpHN8xzWU',
+        'DXPF9jgxtTu',
+        'DWBTffcx5w0',
+        'DQ9QvqQkZXZ',
+        'DP-qakwEZU2',
+        'DNlN2a0zcVu',
+        'DNQaS5jxiFH'
+      ];
+      var TOTAL = REELS.length;
+      var AUTOPLAY_MS = 6500;
+      var current = 0;
+      var autoTimer = null;
+      var paused = false;
+      var touchStartX = null;
+
+      var track = document.getElementById('cfTrack');
+      var dotsWrap = document.getElementById('cfDots');
+      var prevBtn = document.getElementById('cfPrev');
+      var nextBtn = document.getElementById('cfNext');
+      var currEl = document.getElementById('cfCurr');
+      var totEl = document.getElementById('cfTot');
+      var progFill = document.getElementById('cfFill');
+      totEl.textContent = TOTAL;
+
+      /* Build cards */
+      REELS.forEach(function (code, i) {
+        var card = document.createElement('div');
+        card.className = 'cf-card';
+        card.dataset.idx = i;
+        card.dataset.code = code;
+        card.innerHTML =
+          '<div class="now-playing"><div class="np-dot"></div>Now Playing</div>' +
+          '<div class="cf-skeleton">' +
+          '<div class="shimmer-block shimmer-play"></div>' +
+          '<div class="shimmer-block shimmer-line1"></div>' +
+          '<div class="shimmer-block shimmer-line2"></div>' +
+          '</div>';
+        card.addEventListener('click', function () {
+          var idx = +this.dataset.idx;
+          if (idx !== current) goTo(idx, true);
+        });
+        track.appendChild(card);
+
+        /* Dot */
+        var dot = document.createElement('button');
+        dot.className = 'cf-dot' + (i === 0 ? ' is-active' : '');
+        dot.setAttribute('aria-label', 'Reel ' + (i + 1));
+        dot.dataset.idx = i;
+        dot.addEventListener('click', function () { goTo(+this.dataset.idx, true); });
+        dotsWrap.appendChild(dot);
+      });
+
+      var cards = track.querySelectorAll('.cf-card');
+      var dots = dotsWrap.querySelectorAll('.cf-dot');
+
+      /* Lazy-load iframe into a card, fresh src each time for autoplay */
+      function loadCard(idx) {
+        var card = cards[idx];
+        /* Remove any existing iframe (re-insert = fresh autoplay attempt) */
+        var old = card.querySelector('iframe');
+        if (old) old.remove();
+        card.classList.remove('cf-loaded');
+        var code = card.dataset.code;
+        var src = 'https://www.instagram.com/p/' + code + '/embed/?autoplay=1&cr=1&v=14&rd=' + encodeURIComponent(window.location.origin);
+        var fr = document.createElement('iframe');
+        fr.src = src;
+        fr.setAttribute('allowtransparency', 'true');
+        fr.setAttribute('allowfullscreen', 'true');
+        fr.setAttribute('scrolling', 'no');
+        fr.setAttribute('frameborder', '0');
+        fr.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share');
+        fr.onload = function () { card.classList.add('cf-loaded'); };
+        card.appendChild(fr);
+      }
+
+      /* Preload adjacent without fresh-insert (don't want autoplay on off-screen) */
+      function preloadCard(idx) {
+        var card = cards[idx];
+        if (card.querySelector('iframe')) return;
+        var code = card.dataset.code;
+        var fr = document.createElement('iframe');
+        fr.src = 'https://www.instagram.com/p/' + code + '/embed/?cr=1&v=14';
+        fr.setAttribute('allowtransparency', 'true');
+        fr.setAttribute('allowfullscreen', 'true');
+        fr.setAttribute('scrolling', 'no');
+        fr.setAttribute('frameborder', '0');
+        fr.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share');
+        fr.onload = function () { card.classList.add('cf-loaded'); };
+        card.appendChild(fr);
+      }
+
+      /* Card geometry */
+      function getCardW() {
+        return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--card-w')) || 290;
+      }
+
+      function layout() {
+        var cw = getCardW();
+        var gap = window.innerWidth <= 600 ? 18 : 26;
+
+        cards.forEach(function (card, i) {
+          var off = i - current;
+          var absOff = Math.abs(off);
+
+          var tx = off * (cw + gap);
+          var ry = 0;
+          if (absOff === 1) ry = off > 0 ? -42 : 42;
+          if (absOff === 2) ry = off > 0 ? -58 : 58;
+          if (absOff >= 3) ry = off > 0 ? -70 : 70;
+          var scale = absOff === 0 ? 1 : absOff === 1 ? 0.79 : 0.64;
+          var opacity = absOff === 0 ? 1 : absOff === 1 ? 0.55 : absOff === 2 ? 0.28 : 0;
+          var zIndex = absOff === 0 ? 6 : absOff === 1 ? 4 : 2;
+
+          card.style.transform = 'translateX(' + tx + 'px) rotateY(' + ry + 'deg) scale(' + scale + ')';
+          card.style.opacity = opacity;
+          card.style.zIndex = zIndex;
+          card.style.visibility = absOff >= 3 ? 'hidden' : 'visible';
+        });
+      }
+
+      function goTo(idx, resetTimer) {
+        /* Deactivate old */
+        cards[current].classList.remove('is-active');
+        dots[current].classList.remove('is-active');
+
+        current = (idx + TOTAL) % TOTAL;
+
+        cards[current].classList.add('is-active');
+        dots[current].classList.add('is-active');
+        currEl.textContent = current + 1;
+
+        /* Load active (fresh, for autoplay) + preload neighbors */
+        loadCard(current);
+        preloadCard((current + 1) % TOTAL);
+        preloadCard((current - 1 + TOTAL) % TOTAL);
+
+        layout();
+        if (resetTimer) { stopAutoplay(); startAutoplay(); }
+      }
+
+      /* Swipe */
+      track.addEventListener('touchstart', function (e) { touchStartX = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener('touchend', function (e) {
+        if (touchStartX === null) return;
+        var d = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(d) > 36) goTo(d > 0 ? current + 1 : current - 1, true);
+        touchStartX = null;
+      });
+
+      /* Keyboard */
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') goTo(current - 1, true);
+        if (e.key === 'ArrowRight') goTo(current + 1, true);
+      });
+
+      /* Arrows */
+      prevBtn.addEventListener('click', function () { goTo(current - 1, true); });
+      nextBtn.addEventListener('click', function () { goTo(current + 1, true); });
+
+      /* Autoplay */
+      function startProgress() {
+        progFill.style.transition = 'none';
+        progFill.style.width = '0%';
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            progFill.style.transition = 'width ' + AUTOPLAY_MS + 'ms linear';
+            progFill.style.width = '100%';
+          });
+        });
+      }
+      function startAutoplay() {
+        if (paused) return;
+        stopAutoplay(); startProgress();
+        autoTimer = setInterval(function () { goTo(current + 1, false); startProgress(); }, AUTOPLAY_MS);
+      }
+      function stopAutoplay() { clearInterval(autoTimer); }
+
+      /* Pause when scrolled out */
+      var sObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { paused = false; startAutoplay(); }
+          else { paused = true; stopAutoplay(); }
+        });
+      }, { threshold: .15 });
+      sObs.observe(document.querySelector('.reels-section'));
+
+      /* Pause on hover */
+      track.addEventListener('mouseenter', function () { stopAutoplay(); });
+      track.addEventListener('mouseleave', function () { if (!paused) startAutoplay(); });
+
+      /* Resize */
+      window.addEventListener('resize', layout);
+
+      /* Init */
+      goTo(0, false);
+      startAutoplay();
+
+    })();
+  </script>
+</body>
+
+</html>
